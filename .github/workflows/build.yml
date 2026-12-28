@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    # The suite reads the sources of two sibling libraries, so the three
+    # repositories are checked out side by side, as on a developer's machine.
+    defaults:
+      run:
+        working-directory: aws-appsync-events-emulator
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: aws-appsync-events-emulator
+
+      - name: Sibling Notifications
+        uses: actions/checkout@v4
+        with:
+          repository: turystack/nestjs-notifications
+          path: nestjs-notifications
+
+      - name: Install Pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: aws-appsync-events-emulator/package.json
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+          cache-dependency-path: aws-appsync-events-emulator/pnpm-lock.yaml
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sibling Notifications Install
+        run: pnpm install --frozen-lockfile
+        working-directory: nestjs-notifications
+
+      - name: Build
+        run: pnpm build

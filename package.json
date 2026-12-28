@@ -1,0 +1,72 @@
+{
+	"license": "MIT",
+	"name": "@turystack/aws-appsync-events-emulator",
+	"description": "A local emulator of AWS AppSync Events APIs: HTTP publish (SigV4), the realtime WebSocket protocol, per-namespace authorization with Lambda authorizers invoked through the Lambda Invoke API (Floci, AWS or any compatible endpoint). Runs in Docker next to Floci; application code only changes its endpoints.",
+	"private": false,
+	"version": "1.0.0",
+	"type": "module",
+	"packageManager": "pnpm@10.12.3",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"bin": {
+		"aws-appsync-events-emulator": "./dist/main.js"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"files": [
+		"dist",
+		"scripts"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"start": "node dist/main.js",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"test": "vitest run",
+		"test:cov": "vitest run --coverage",
+		"lint": "biome lint ./src ./test",
+		"format": "biome format --write ./src ./test",
+		"check": "biome check ./src ./test",
+		"check:fix": "biome check --write ./src ./test",
+		"prepack": "pnpm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/turystack/aws-appsync-events-emulator.git"
+	},
+	"dependencies": {
+		"ws": "^8.18.3"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.4",
+		"@smithy/hash-node": "^4.2.0",
+		"@smithy/signature-v4": "^5.3.0",
+		"@types/node": "^25.5.0",
+		"@types/ws": "^8.18.1",
+		"@vitest/coverage-v8": "^4.1.10",
+		"typescript": "^7.0.2",
+		"undici": "^7.16.0",
+		"vitest": "^4.1.10"
+	},
+	"turystack": {
+		"catalog": {
+			"level": "when-needed",
+			"area": "Events, notices and routines",
+			"purpose": "Runs the realtime of AWS on the machine",
+			"useWhen": "The project has realtime approved and runs it or tests it without AWS",
+			"instead": "A project with no realtime",
+			"requires": "Docker"
+		}
+	}
+}
