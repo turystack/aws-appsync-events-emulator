@@ -3,7 +3,7 @@
 	"name": "@turystack/aws-appsync-events-emulator",
 	"description": "A local emulator of AWS AppSync Events APIs: HTTP publish (SigV4), the realtime WebSocket protocol, per-namespace authorization with Lambda authorizers invoked through the Lambda Invoke API (Floci, AWS or any compatible endpoint). Runs in Docker next to Floci; application code only changes its endpoints.",
 	"private": false,
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"type": "module",
 	"packageManager": "pnpm@10.12.3",
 	"main": "./dist/index.js",
